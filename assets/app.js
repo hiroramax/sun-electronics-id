@@ -16,6 +16,17 @@
     });
   }
 
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.drop[open]').forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('details.drop[open]').forEach(function (d) { d.removeAttribute('open'); });
+    }
+  });
+
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 

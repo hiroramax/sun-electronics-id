@@ -74,11 +74,27 @@ section{padding:64px 0}
 .topbar .wrap{display:flex;align-items:center;gap:10px;min-height:62px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:var(--sun);text-decoration:none;margin-right:auto;white-space:nowrap}
 .logo svg{width:34px;height:34px;flex:none}
-.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-.nav::-webkit-scrollbar{display:none}
+.nav{display:flex;gap:2px;align-items:center;overflow:visible}
 .nav a{color:#eaf1ea;text-decoration:none;font-size:13.5px;padding:8px 11px;border-radius:99px;white-space:nowrap;font-weight:500}
 .nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .nav a[aria-current="page"]{background:rgba(255,255,255,.18);color:#fff;font-weight:800}
+.drop{position:relative}
+.drop summary{list-style:none;cursor:pointer;color:#eaf1ea;font-size:13.5px;padding:8px 11px;border-radius:99px;white-space:nowrap;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.drop summary::-webkit-details-marker{display:none}
+.drop summary::after{content:"▾";font-size:10px;opacity:.75}
+.drop summary:hover{background:rgba(255,255,255,.12);color:#fff}
+.drop summary.on{background:rgba(255,255,255,.18);color:#fff;font-weight:800}
+.drop[open] summary{background:rgba(255,255,255,.14);color:#fff}
+.drop .menu{position:absolute;top:calc(100% + 10px);left:0;z-index:60;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--shadow);display:grid;gap:2px}
+.drop .menu a{display:block;color:var(--ink);padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.drop .menu a:hover{background:var(--surface2);color:var(--ink)}
+.drop .menu a[aria-current="page"]{background:var(--surface2);font-weight:800}
+@media(max-width:720px){
+  html{scroll-padding-top:112px}
+  .topbar .wrap{flex-wrap:wrap;row-gap:0;padding:8px 0 6px}
+  .nav{order:3;width:100%;justify-content:space-between;gap:0}
+  .nav a,.drop summary{padding:7px 9px}
+}
 .theme{flex:none;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px;display:grid;place-items:center}
 
 /* heroes */
