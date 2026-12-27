@@ -544,5 +544,19 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
 })();
 </script>
+
+<script>
+/* Preview-only: di htmlpreview.github.io, arahkan link antar-halaman ke file mentah branch ini. Tidak aktif di domain produksi. */
+(function(){
+  if(location.hostname!=='htmlpreview.github.io') return;
+  var base='https://htmlpreview.github.io/?https://raw.githubusercontent.com/hiroramax/sun-electronics-id/redesign-2027/';
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href');
+    if(/^(https?:|mailto:|tel:|#)/.test(h)) return;
+    if(h==='index.html') h='';
+    a.setAttribute('href', base+h);
+  });
+})();
+</script>
 </body>
 </html>
